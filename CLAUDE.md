@@ -21,6 +21,7 @@ backend/
     config.py               # configurações lidas do .env (pydantic-settings)
     auth/senha.py           # hash e conferência da senha do painel (Argon2)
     auth/limite.py          # limite de tentativas erradas de login
+    auth/dependencias.py    # exigir_login: protege as rotas administrativas
     database/connection.py  # conexão SQLAlchemy com o SQLite
   scripts/                  # utilitários de linha de comando (ex.: gerar hash da senha)
   tests/                    # testes com pytest
@@ -52,6 +53,8 @@ docs/
 5. Sem acesso real à API da Shopee, usar uma camada simulada **claramente identificada**.
 6. A IA é opcional. Duplicatas, validação e controle de publicação são feitos em código comum.
 7. Credenciais só em variáveis de ambiente (`.env`, que não vai para o Git). Use `SecretStr` para segredos.
+8. Toda rota nova em `/api` exige login: `dependencies=[Depends(exigir_login)]` na rota ou no `APIRouter`.
+   O teste `test_toda_rota_da_api_no_app_real_exige_login` falha se alguma esquecer.
 
 ## Como trabalhar neste projeto
 

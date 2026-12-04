@@ -9,6 +9,7 @@ alguém alterar o cookie, a assinatura deixa de bater e ele é ignorado.
 from fastapi import APIRouter, HTTPException, Request, status
 from pydantic import BaseModel
 
+from app.auth.dependencias import esta_logado
 from app.auth.limite import limite_de_login
 from app.auth.senha import verificar_senha
 from app.config import settings
@@ -64,4 +65,4 @@ def logout(request: Request) -> EstadoDoLogin:
 @router.get("/me")
 def me(request: Request) -> EstadoDoLogin:
     """Diz se quem fez o pedido está logado. O frontend usa ao abrir o painel."""
-    return EstadoDoLogin(logado=request.session.get("logado") is True)
+    return EstadoDoLogin(logado=esta_logado(request))

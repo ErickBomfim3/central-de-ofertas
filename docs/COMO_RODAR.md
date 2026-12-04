@@ -69,7 +69,7 @@ pip install -r requirements.txt
 pytest
 ```
 
-O esperado é que todos passem (algo como `22 passed`). Se algum teste falhar, o pytest mostra qual e por quê.
+O esperado é que todos passem (algo como `27 passed`). Se algum teste falhar, o pytest mostra qual e por quê.
 
 **4.5. Subir o servidor:**
 

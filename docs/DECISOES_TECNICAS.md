@@ -97,3 +97,9 @@ ao reiniciar. Contar por IP evita que um estranho bloqueie o seu acesso errando 
 
 **`cookie_somente_https` desligado por padrão.** No computador local o painel usa `http://`. Em produção,
 com HTTPS (Fase 8), ligamos `COOKIE_SOMENTE_HTTPS=true` para o cookie nunca trafegar sem criptografia.
+
+**Proteção das rotas com a dependência `exigir_login`.** Toda rota administrativa recebe
+`Depends(exigir_login)`, que responde 401 ("Faça login para continuar.") sem sessão válida. Um teste
+"rede de segurança" pega todas as rotas `/api` da documentação automática (OpenAPI), chama cada uma sem
+login e falha se alguma não responder 401. Assim, esquecer a proteção numa rota nova quebra os testes
+em vez de deixar o painel aberto. Só `/api/auth/login`, `/logout`, `/me` e `/health` ficam públicas.
