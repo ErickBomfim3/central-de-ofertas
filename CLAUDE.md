@@ -23,6 +23,9 @@ backend/
   requirements.txt
   pytest.ini
 frontend/                   # React + TypeScript + Tailwind (Vite)
+  src/
+    App.tsx                 # lista de rotas (React Router)
+    pages/                  # uma página por rota
 docs/
 .env.example                # modelo do .env (sem segredos)
 ```

@@ -96,7 +96,8 @@ npm install        # na primeira vez e sempre que o package.json mudar
 npm run dev
 ```
 
-Abra http://localhost:5173. Deve aparecer o título "Central de Ofertas" e a frase "Painel em construção (Fase 1)".
+Abra http://localhost:5173. Deve aparecer o título "Dashboard" e a frase "Página em construção".
+Cada página tem seu endereço: experimente http://localhost:5173/pendentes ou http://localhost:5173/configuracoes.
 
 Outros comandos úteis:
 

@@ -49,3 +49,15 @@ ferramentas e exige pouca configuração (uma linha no CSS e um plugin).
 
 **Micro-etapas com um PR cada.** A Fase 1 foi dividida em 7 etapas pequenas para dar tempo de entender
 cada mudança. As etapas 1.4 a 1.6 foram juntas num PR a pedido do Erick, com um commit por etapa.
+
+---
+
+## 2026-12-04: Decisões da Fase 2 (Interface e login)
+
+**Ordem das etapas.** As telas esperam os desenhos do Erick. Por isso, primeiro entram as partes que não
+dependem do visual: as rotas do frontend e o login no backend.
+
+**React Router (`react-router` 8.5.3) no modo "declarativo".** É a biblioteca de rotas mais usada com React,
+mantida pela equipe do Remix (`github.com/remix-run/react-router`). Usamos o modo mais simples
+(`<BrowserRouter>`, `<Routes>` e `<Route>`): uma lista de "endereço → página", sem carregamento de dados
+pelo roteador, que não precisamos agora. Versão fixa com `--save-exact`.
