@@ -72,3 +72,28 @@ biblioteca. A senha mínima tem 12 caracteres.
 
 **Hash vazio ou inválido nunca libera o acesso.** Se o `.env` não tiver `ADMIN_PASSWORD_HASH`, ninguém entra.
 Preferimos o painel trancado por engano a aberto por engano.
+
+**Sessão em cookie assinado (`SessionMiddleware` do Starlette + `itsdangerous` 2.2.0), não JWT no navegador.**
+Depois do login, o backend manda um cookie `sessao_painel` assinado com o `SESSION_SECRET`. O cookie é
+`HttpOnly` (o JavaScript da página não consegue ler, então um script malicioso não o rouba) e `SameSite=Lax`
+(o navegador não o envia em pedidos que outros sites disparam). Guardar um token no `localStorage` deixaria
+o token ao alcance de qualquer script da página. O `itsdangerous` é oficial, do projeto Pallets (o mesmo do
+Flask), código em `github.com/pallets/itsdangerous`, e é o que o próprio Starlette usa para assinar.
+O cookie é assinado, não criptografado: dá para ler o conteúdo (`{"logado": true}`), mas não para alterá-lo.
+Por isso nunca guardamos nada secreto na sessão.
+
+**Limitações aceitas da sessão em cookie.** Sair apaga o cookie do navegador, mas uma cópia roubada antes
+continuaria valendo até expirar (12 horas por padrão, `SESSION_MAX_AGE_HORAS`). Trocar o `SESSION_SECRET`
+derruba todas as sessões de uma vez. Para um painel de um usuário, é um bom equilíbrio entre segurança e
+simplicidade.
+
+**Sem `SESSION_SECRET`, chave aleatória temporária.** O servidor sobe mesmo assim, avisa no log e gera uma
+chave a cada início (quem estiver logado sai quando o servidor reinicia). Nunca usamos chave vazia ou fixa
+no código.
+
+**Limite de 5 senhas erradas a cada 15 minutos, por IP.** Depois disso, o login responde 429 ("muitas
+tentativas") até a janela passar, mesmo com a senha certa. A contagem fica na memória do servidor e zera
+ao reiniciar. Contar por IP evita que um estranho bloqueie o seu acesso errando a senha de outro lugar.
+
+**`cookie_somente_https` desligado por padrão.** No computador local o painel usa `http://`. Em produção,
+com HTTPS (Fase 8), ligamos `COOKIE_SOMENTE_HTTPS=true` para o cookie nunca trafegar sem criptografia.

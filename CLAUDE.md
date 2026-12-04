@@ -16,9 +16,11 @@ afiliado, prepara mensagens e publica no Telegram, **sempre com aprovação manu
 ```
 backend/
   app/
-    main.py                 # aplicação FastAPI e rotas
+    main.py                 # aplicação FastAPI, sessão (cookie) e registro das rotas
+    api/auth.py             # rotas de login: /api/auth/login, /logout, /me
     config.py               # configurações lidas do .env (pydantic-settings)
     auth/senha.py           # hash e conferência da senha do painel (Argon2)
+    auth/limite.py          # limite de tentativas erradas de login
     database/connection.py  # conexão SQLAlchemy com o SQLite
   scripts/                  # utilitários de linha de comando (ex.: gerar hash da senha)
   tests/                    # testes com pytest

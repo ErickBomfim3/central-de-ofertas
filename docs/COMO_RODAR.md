@@ -69,7 +69,7 @@ pip install -r requirements.txt
 pytest
 ```
 
-O esperado é algo como `2 passed`. Se algum teste falhar, o pytest mostra qual e por quê.
+O esperado é que todos passem (algo como `22 passed`). Se algum teste falhar, o pytest mostra qual e por quê.
 
 **4.5. Subir o servidor:**
 
@@ -104,7 +104,21 @@ Gere também a chave secreta da sessão e coloque no `.env` como `SESSION_SECRET
 python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 
-Sem essas duas linhas no `.env`, ninguém consegue entrar no painel (nem com a senha certa).
+Sem o `ADMIN_PASSWORD_HASH`, ninguém consegue entrar no painel (nem com a senha certa). Sem o
+`SESSION_SECRET`, o login funciona, mas você é deslogado sempre que o servidor reinicia.
+
+**4.7. Testar o login pela documentação da API:**
+
+Com o servidor rodando, abra http://127.0.0.1:8000/docs e use as rotas do grupo **login**:
+
+1. `GET /api/auth/me` → `{"logado": false}`.
+2. `POST /api/auth/login` com `{"senha": "sua senha"}` → `{"logado": true}`. O navegador guarda o cookie
+   `sessao_painel`.
+3. `GET /api/auth/me` de novo → `{"logado": true}`.
+4. `POST /api/auth/logout` → `{"logado": false}`.
+
+Errar a senha 5 vezes em 15 minutos bloqueia o login por um tempo (resposta 429). Reiniciar o servidor zera
+a contagem.
 
 ## 5. Frontend (React)
 

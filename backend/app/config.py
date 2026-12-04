@@ -32,6 +32,11 @@ class Settings(BaseSettings):
     # SESSION_SECRET é a chave que assina o cookie de sessão do painel.
     admin_password_hash: SecretStr = SecretStr("")
     session_secret: SecretStr = SecretStr("")
+    # Quanto tempo o login dura antes de pedir a senha de novo.
+    session_max_age_horas: int = 12
+    # True em produção (com HTTPS): o navegador só envia o cookie por HTTPS.
+    # Fica False no computador local, que usa http://.
+    cookie_somente_https: bool = False
 
     # Shopee (preenchidos quando o acesso à API for liberado)
     shopee_app_id: str = ""
