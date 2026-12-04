@@ -3,6 +3,7 @@ fastapi==0.165.1
 uvicorn==0.55.0
 pydantic-settings==2.16.4
 sqlalchemy==2.1.9
+argon2-cffi==25.1.0
 
 # Testes
 pytest==9.2.0

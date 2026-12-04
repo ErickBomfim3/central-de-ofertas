@@ -18,7 +18,9 @@ backend/
   app/
     main.py                 # aplicação FastAPI e rotas
     config.py               # configurações lidas do .env (pydantic-settings)
+    auth/senha.py           # hash e conferência da senha do painel (Argon2)
     database/connection.py  # conexão SQLAlchemy com o SQLite
+  scripts/                  # utilitários de linha de comando (ex.: gerar hash da senha)
   tests/                    # testes com pytest
   requirements.txt
   pytest.ini

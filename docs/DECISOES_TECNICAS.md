@@ -61,3 +61,14 @@ dependem do visual: as rotas do frontend e o login no backend.
 mantida pela equipe do Remix (`github.com/remix-run/react-router`). Usamos o modo mais simples
 (`<BrowserRouter>`, `<Routes>` e `<Route>`): uma lista de "endereço → página", sem carregamento de dados
 pelo roteador, que não precisamos agora. Versão fixa com `--save-exact`.
+
+**Login de um usuário só, sem tabela de usuários.** O painel tem um único dono. Basta guardar no `.env` o
+hash da senha (`ADMIN_PASSWORD_HASH`). Se um dia houver vários usuários (SaaS), aí sim entra uma tabela.
+
+**Argon2 para o hash da senha (`argon2-cffi` 25.1.0).** É o algoritmo recomendado hoje pela OWASP para
+senhas: lento de propósito e com "sal" aleatório, o que dificulta adivinhar a senha por tentativa e erro.
+Pacote oficial, mantido por Hynek Schlawack (`github.com/hynek/argon2-cffi`). Usamos os parâmetros padrão da
+biblioteca. A senha mínima tem 12 caracteres.
+
+**Hash vazio ou inválido nunca libera o acesso.** Se o `.env` não tiver `ADMIN_PASSWORD_HASH`, ninguém entra.
+Preferimos o painel trancado por engano a aberto por engano.

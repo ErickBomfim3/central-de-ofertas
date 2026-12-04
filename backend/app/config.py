@@ -27,6 +27,12 @@ class Settings(BaseSettings):
     # com caminho completo para ser sempre o mesmo arquivo, de qualquer pasta.
     database_url: str = f"sqlite:///{(RAIZ_DO_PROJETO / 'backend' / 'central_de_ofertas.db').as_posix()}"
 
+    # Login do painel. ADMIN_PASSWORD_HASH guarda só o hash da senha (gerado
+    # com o script scripts/gerar_hash_senha.py), nunca a senha em si.
+    # SESSION_SECRET é a chave que assina o cookie de sessão do painel.
+    admin_password_hash: SecretStr = SecretStr("")
+    session_secret: SecretStr = SecretStr("")
+
     # Shopee (preenchidos quando o acesso à API for liberado)
     shopee_app_id: str = ""
     shopee_secret: SecretStr = SecretStr("")

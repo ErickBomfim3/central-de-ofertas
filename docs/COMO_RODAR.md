@@ -86,6 +86,26 @@ Para parar o servidor: `Ctrl + C` no terminal.
 
 O banco de dados SQLite é criado sozinho em `backend/central_de_ofertas.db` quando for usado.
 
+**4.6. Criar a senha do painel** (só na primeira vez, ou para trocar a senha):
+
+O painel é protegido por senha. O `.env` guarda só o *hash* da senha (uma "impressão digital" que não
+dá para reverter), nunca a senha em si. Com o ambiente virtual ativo, dentro de `backend/`:
+
+```bash
+python -m scripts.gerar_hash_senha
+```
+
+Digite a senha duas vezes (ela não aparece na tela; mínimo de 12 caracteres). O script imprime uma linha
+`ADMIN_PASSWORD_HASH='...'`. Copie a linha inteira, com as aspas simples, para o seu `.env`.
+
+Gere também a chave secreta da sessão e coloque no `.env` como `SESSION_SECRET=...`:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Sem essas duas linhas no `.env`, ninguém consegue entrar no painel (nem com a senha certa).
+
 ## 5. Frontend (React)
 
 Abra **outro terminal** (o backend pode continuar rodando no primeiro) e vá para a pasta `frontend`:
